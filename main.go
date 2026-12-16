@@ -49,6 +49,13 @@ func run(args []string, stdout, stderr io.Writer) error {
 	for _, candidate := range removed {
 		fmt.Fprintf(stdout, "%s\t%s\t%s\n", action, candidate.ModTime.Format(time.RFC3339), candidate.Path)
 	}
-	fmt.Fprintf(stdout, "%s %d directories\n", action, len(removed))
+	fmt.Fprintf(stdout, "%s %d %s\n", action, len(removed), pluralDirectory(len(removed)))
 	return nil
+}
+
+func pluralDirectory(n int) string {
+	if n == 1 {
+		return "directory"
+	}
+	return "directories"
 }
